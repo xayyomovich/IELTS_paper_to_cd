@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Reading Test - The tuatara—past and future</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+            background: radial-gradient(1200px 600px at 10% 0%, #e0f2fe, transparent),
+                        radial-gradient(1200px 600px at 90% 100%, #dbeafe, transparent),
+                        #f0f9ff;
+            overflow: hidden;
+            color: #1e293b;
+        }
+        .test-wrapper {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        .test-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        /* Header styles */
+        .header {
+            background: #ffffff;
+            border-bottom: 1px solid #d1d5db;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .header__logo img {
+            height: 48px;
+            transition: transform 0.3s ease;
+        }
+        .header__logo img:hover {
+            transform: scale(1.1);
+        }
+        .header__timer {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #2563eb;
+            background: #eff6ff;
+            padding: 0.5rem 1.5rem;
+            border-radius: 9999px;
+            border: 1px solid #3b82f6;
+            transition: all 0.3s ease;
+        }
+        .header__icons {
+            display: flex;
+            gap: 1.5rem;
+        }
+        .header__icon {
+            font-size: 1.5rem;
+            color: #4b5563;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .header__icon:hover {
+            color: #2563eb;
+            transform: scale(1.15);
+        }
+        /* Settings Modal */
+        .settings-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .settings-content {
+            background: #ffffff;
+            width: 90%;
+            max-width: 32rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            animation: slideIn 0.4s ease-out;
+        }
+        @keyframes slideIn {
+            from { transform: translateY(-3rem); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .settings-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: linear-gradient(90deg, #3b82f6, #1e40af);
+            color: #ffffff;
+        }
+        .settings-header h2 {
+            margin: 0;
+            font-size: 1.25rem;
+        }
+        .settings-close {
+            background: none;
+            border: none;
+            font-size: 1.75rem;
+            cursor: pointer;
+            color: #ffffff;
+            transition: color 0.3s ease;
+        }
+        .settings-close:hover {
+            color: #fed7e2;
+        }
+        .settings-body {
+            padding: 1.5rem;
+            background: #f9fafb;
+        }
+        .settings-option {
+            display: flex;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #e5e7eb;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+        .settings-option:hover {
+            background: #eff6ff;
+        }
+        .settings-option:last-child {
+            border-bottom: none;
+        }
+        .settings-option i {
+            margin-right: 0.75rem;
+            width: 1.25rem;
+            text-align: center;
+            color: #2563eb;
+        }
+        .settings-option span {
+            font-size: 1.1rem;
+        }
+        /* Section Rubric */
+        .sectionRubric {
+            margin: 1.5rem;
+            padding: 1.25rem;
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .sectionRubric h2 {
+            font-size: 1.25rem;
+            color: #2563eb;
+            margin-bottom: 0.5rem;
+        }
+        /* Passage and Questions Containers */
+        .passage-container {
+            width: 45%;
+            height: 100%;
+            overflow-y: auto;
+            padding: 1.5rem;
+            box-sizing: border-box;
+            background: #f9fafb;
+            border-right: 1px solid #d1d5db;
+            position: relative;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        .passage-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        .passage-container::-webkit-scrollbar-track {
+            background: #e5e7eb;
+        }
+        .passage-container::-webkit-scrollbar-thumb {
+            background: #6b7280;
+            border-radius: 4px;
+        }
+        .questions-container {
+            flex: 1;
+            height: 100%;
+            overflow-y: auto;
+            padding: 1.5rem;
+            box-sizing: border-box;
+            background: #f9fafb;
+            user-select: text;
+            -webkit-user-select: text;
+            position: relative;
+        }
+        .questions-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        .questions-container::-webkit-scrollbar-track {
+            background: #e5e7eb;
+        }
+        .questions-container::-webkit-scrollbar-thumb {
+            background: #6b7280;
+            border-radius: 4px;
+        }
+        /* Highlight Styles */
+        .highlight {
+            border-radius: 0.25rem;
+            padding: 0 0.25rem;
+        }
+        .highlight.yellow { background: rgba(254, 243, 199, 0.5); }
+        .highlight.green { background: rgba(187, 247, 208, 0.5); }
+        .highlight.pink { background: rgba(251, 207, 232, 0.5); }
+        .highlight.blue { background: rgba(191, 219, 254, 0.5); }
+        .highlight-toolbar {
+            position: fixed;
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: none;
+            z-index: 1000;
+            padding: 0.5rem;
+            transform: translate(-50%, -100%);
+            margin-top: -0.5rem;
+        }
+        .highlight-toolbar button {
+            background: none;
+            border: none;
+            width: 2rem;
+            height: 2rem;
+            cursor: pointer;
+            border-radius: 0.25rem;
+            transition: all 0.2s ease;
+        }
+        .highlight-toolbar button:hover {
+            background: #eff6ff;
+            transform: scale(1.1);
+        }
+        .highlight-toolbar button.remove {
+            color: #ef4444;
+        }
+        /* Divider */
+        .divider {
+            width: 14px;
+            background: #e5e7eb;
+            cursor: col-resize;
+            position: relative;
+        }
+        .divider-handle {
+            width: 6px;
+            height: 60px;
+            background: #6b7280;
+            border-radius: 4px;
+            position: absolute;
+            top: 50%;
+            left: 4px;
+            transform: translateY(-50%);
+        }
+        /* Question Styles */
+        .question {
+            margin-bottom: 2rem;
+            background: #ffffff;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease;
+        }
+        .question:hover {
+            transform: translateY(-2px);
+        }
+        .question-rubric {
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            color: #1f2937;
+        }
+        .question-rubric h3 {
+            margin: 0 0 0.5rem;
+            color: #2563eb;
+        }
+        .question-rubric p {
+            margin: 0.25rem 0;
+            color: #4b5563;
+        }
+        .question-options {
+            list-style: none;
+            padding: 0;
+        }
+        .question-options li {
+            margin: 0.75rem 0;
+            display: flex;
+            align-items: center;
+        }
+        .question-options li input[type="radio"] {
+            margin-right: 0.75rem;
+        }
+        .question-number {
+            font-weight: 700;
+            color: #2563eb;
+        }
+        .question-item {
+            margin: 1rem 0;
+        }
+        .question-content {
+            margin-top: 1rem;
+        }
+        /* Yes/No/Not Given */
+        .yes-no-option {
+            display: flex;
+            align-items: center;
+            margin: 0.5rem 0;
+        }
+        .yes-no-option select {
+            min-width: 7rem;
+            padding: 0.5rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            margin-left: 0.75rem;
+            font-size: 0.95rem;
+            background: #ffffff;
+            transition: border-color 0.2s ease;
+        }
+        .yes-no-option select:focus {
+            border-color: #2563eb;
+            outline: none;
+        }
+        /* Summary Completion */
+        .summary-completion-container {
+            margin-top: 1.5rem;
+        }
+        .summary-text p {
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+        .summary-drop-zone {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 8rem;
+            height: 1.75rem;
+            border: 2px dashed #6b7280;
+            border-radius: 0.5rem;
+            margin: 0 0.5rem;
+            padding: 0 0.5rem;
+            color: #6b7280;
+            font-weight: 600;
+            background: #eff6ff;
+            transition: all 0.3s ease;
+        }
+        .summary-drop-zone.filled {
+            border-color: #2563eb;
+            background: #dbeafe;
+            color: #1f2937;
+            border-style: solid;
+        }
+        .summary-drop-zone:hover {
+            border-color: #2563eb;
+            background: #f0f9ff;
+        }
+        .summary-drop-zone .drag-item {
+            font-size: 0.95rem;
+            font-weight: 600;
+            background: transparent;
+            border: none;
+            padding: 0;
+            text-align: center;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: move;
+        }
+        .summary-drop-zone.correct {
+            background: #ecfdf5;
+            border-color: #10b981;
+            border-style: solid;
+        }
+        .summary-drop-zone.incorrect {
+            background: #fef2f2;
+            border-color: #ef4444;
+            border-style: solid;
+        }
+        .summary-feedback {
+            margin-left: 0.75rem;
+            font-size: 0.9rem;
+        }
+        .summary-feedback.correct {
+            color: #10b981;
+        }
+        .summary-feedback.incorrect {
+            color: #ef4444;
+        }
+        .summary-options-bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+            padding: 1.25rem;
+            border: 2px solid #d1d5db;
+            border-radius: 0.75rem;
+            background: #f9fafb;
+            min-height: 3.5rem;
+        }
+        .summary-options-bank .drag-item {
+            padding: 0.5rem 1rem;
+            background: #eff6ff;
+            border: 2px solid #2563eb;
+            border-radius: 0.5rem;
+            cursor: move;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        .summary-options-bank .drag-item:hover {
+            background: #dbeafe;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(37, 99, 235, 0.2);
+        }
+        .summary-options-bank .drag-item.dragging {
+            opacity: 0.5;
+            transform: scale(0.95);
+        }
+        .drag-item {
+            touch-action: none;
+        }
+        .drag-ghost {
+            opacity: 0.8;
+            transform: rotate(2deg);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .drop-hover {
+            background: #dbeafe !important;
+            border-color: #2563eb !important;
+        }
+        .summary-select {
+            min-width: 7rem;
+            padding: 0.5rem;
+            border: 2px dashed #6b7280;
+            border-radius: 0.5rem;
+            margin: 0 0.5rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            background: #eff6ff;
+            transition: all 0.2s ease;
+        }
+        .summary-select.correct {
+            border-color: #10b981;
+            background: #ecfdf5;
+            border-style: solid;
+        }
+        .summary-select.incorrect {
+            border-color: #ef4444;
+            background: #fef2f2;
+            border-style: solid;
+        }
+        /* Footer */
+        .footer {
+            background: #ffffff;
+            border-top: 1px solid #d1d5db;
+            padding: 1.25rem;
+            box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.05);
+        }
+        .nav-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .footer__questionWrapper {
+            display: flex;
+            align-items: center;
+        }
+        .footer__questionNo {
+            background: none;
+            border: none;
+            padding: 0.5rem 1.25rem;
+            cursor: pointer;
+            font-weight: 600;
+            color: #2563eb;
+            transition: all 0.2s ease;
+        }
+        .footer__questionNo:hover {
+            color: #1e40af;
+        }
+        .footer__subquestionWrapper {
+            display: flex;
+            flex-wrap: wrap;
+            margin-left: 1.25rem;
+        }
+        .subQuestion {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            border: 1px solid #d1d5db;
+            background: #f3f4f6;
+            margin: 0.25rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b5563;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .subQuestion.active {
+            background: #2563eb;
+            color: #ffffff;
+            border-color: #2563eb;
+        }
+        .subQuestion.attempted {
+            background: #60a5fa;
+            color: #ffffff;
+        }
+        .footer__deliverButton {
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .footer__deliverButton:hover {
+            background: #1e40af;
+            transform: translateY(-2px);
+        }
+        .footer__deliverButton:disabled {
+            background: #d1d5db;
+            cursor: not-allowed;
+        }
+        /* Submission Modal */
+        .submission-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .submission-content {
+            background: #ffffff;
+            width: 90%;
+            max-width: 48rem;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .submission-content h2 {
+            margin-top: 0;
+            color: #2563eb;
+            border-bottom: 2px solid #2563eb;
+            padding-bottom: 0.75rem;
+            font-size: 1.75rem;
+        }
+        .submission-content p {
+            margin-bottom: 1.5rem;
+            color: #4b5563;
+            font-size: 1.1rem;
+        }
+        .answers-section {
+            margin-top: 1.5rem;
+        }
+        .answers-section h3 {
+            color: #2563eb;
+            margin-bottom: 1.25rem;
+            font-size: 1.25rem;
+        }
+        .answer-item {
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            border-radius: 0.5rem;
+            border-left: 6px solid #d1d5db;
+            background: #f9fafb;
+        }
+        .answer-item.correct {
+            border-left-color: #10b981;
+            background: #ecfdf5;
+        }
+        .answer-item.incorrect {
+            border-left-color: #ef4444;
+            background: #fef2f2;
+        }
+        .answer-text {
+            font-weight: 600;
+        }
+        .correct-answer {
+            color: #10b981;
+            margin-left: 0.75rem;
+        }
+        .incorrect-answer {
+            color: #ef4444;
+            margin-left: 0.75rem;
+        }
+        .answer-status {
+            float: right;
+            margin-left: 1rem;
+        }
+        .correct-status {
+            color: #10b981;
+        }
+        .incorrect-status {
+            color: #ef4444;
+        }
+        .submission-buttons {
+            margin-top: 1.5rem;
+            text-align: right;
+        }
+        .submission-buttons button {
+            padding: 0.75rem 1.5rem;
+            margin-left: 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .submission-buttons .confirm {
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+        }
+        .submission-buttons .confirm:hover {
+            background: #1e40af;
+            transform: translateY(-2px);
+        }
+        /* Score Display */
+        .score-display {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: #eff6ff;
+            border-radius: 0.75rem;
+        }
+        .score-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #2563eb;
+            margin: 0.75rem 0;
+        }
+        .score-total {
+            font-size: 1.25rem;
+            color: #4b5563;
+        }
+        .performance-rating {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin: 1.25rem 0;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+        }
+        .excellent { color: #065f46; background: #ecfdf5; }
+        .very-good { color: #047857; background: #ecfdf5; }
+        .good { color: #34d399; background: #ecfdf5; }
+        .fair { color: #d97706; background: #fefce8; }
+        .poor { color: #dc2626; background: #fef2f2; }
+        .band-score {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2563eb;
+            margin: 0.75rem 0;
+        }
+        /* Highlight Colors */
+        .highlight-color {
+            width: 1.75rem;
+            height: 1.75rem;
+            border-radius: 50%;
+            border: 1px solid #d1d5db;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        .highlight-color:hover {
+            transform: scale(1.2);
+        }
+        .highlight-color.yellow { background: #fef3c7; }
+        .highlight-color.green { background: #bbf7d0; }
+        .highlight-color.pink { background: #fbcfe8; }
+        .highlight-color.blue { background: #bfdbfe; }
+        /* Answer Comparison */
+        .answer-comparison {
+            margin-top: 1.5rem;
+            padding: 1.25rem;
+            background: #f9fafb;
+            border-radius: 0.75rem;
+            display: none;
+        }
+        .answer-comparison h3 {
+            margin-top: 0;
+            color: #2563eb;
+        }
+        .correct-highlight {
+            background: rgba(16, 185, 129, 0.3);
+            padding: 0.25rem;
+            border-radius: 0.25rem;
+        }
+        .incorrect-highlight {
+            background: rgba(239, 68, 68, 0.3);
+            padding: 0.25rem;
+            border-radius: 0.25rem;
+        }
+        .dropdown-answer {
+            margin-left: 0.75rem;
+            font-weight: normal;
+        }
+        .dropdown-answer.correct {
+            color: #10b981;
+        }
+        .dropdown-answer.incorrect {
+            color: #ef4444;
+        }
+        .time-spent {
+            font-size: 1.1rem;
+            color: #4b5563;
+            margin-bottom: 1.25rem;
+            text-align: center;
+        }
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+        /* Passage Content Styling */
+        #passageContent {
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+        #passageContent h2 {
+            margin: 1.5rem 0 1rem 0;
+            line-height: 1.4;
+        }
+        #passageContent p {
+            margin: 1.2rem 0;
+            text-align: justify;
+            line-height: 1.7;
+        }
+        #passageContent p:first-of-type {
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-wrapper">
+        <!-- Header -->
+        <header class="header">
+            <div class="header__logo">
+                <img src="https://d2snzxottmona5.cloudfront.net/releases/3.46.0/images/logo/ielts.svg" alt="IELTS Logo">
+                <a href="https://t.me/CDI_REPORT" target="_blank" class="text-blue-600 font-bold ml-4 flex items-center gap-2">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-.38.24-1.07.7-.96.66-1.89 1.28-1.89 1.28s-.17.11-.49.03c-.32-.08-.72-.26-1.16-.47-.54-.26-1.17-.53-1.17-.53s-.87-.55.62-1.14c.32-.13 1.96-.84 2.99-1.2 1.05-.37 2.86-1.01 2.86-1.01s1.02-.4 1.02 0z" fill="#2563eb"/>
+                    </svg>
+                    @CDI_REPORT
+                </a>
+            </div>
+            <div class="header__timer" id="testTimer">00:00</div>
+            <div class="header__icons">
+                <i class="fas fa-adjust header__icon" id="contrastToggle" title="Dark mode"></i>
+                <i class="fas fa-text-height header__icon" id="textSizeToggle" title="Text size"></i>
+                <i class="fas fa-circle-question header__icon" title="Tips" onclick="alert('Complete multiple choice questions (27-31), YES/NO/NOT GIVEN questions (32-35), and drag words to complete summary (36-40). Use the highlighter to mark important text. Click Submit to see your score and IELTS band estimate.')"></i>
+            </div>
+        </header>
+        <!-- Settings Modal -->
+        <div class="settings-modal" id="settingsModal">
+            <div class="settings-content">
+                <div class="settings-header">
+                    <h2>Options</h2>
+                    <button class="settings-close" id="settingsClose">&times;</button>
+                </div>
+                <div class="settings-body">
+                    <div class="settings-option">
+                        <i class="fas fa-paper-plane"></i>
+                        <span>Go to submission page</span>
+                    </div>
+                    <div class="settings-option" id="contrastOption">
+                        <i class="fas fa-adjust"></i>
+                        <span>Dark mode</span>
+                    </div>
+                    <div class="settings-option" id="textSizeOption">
+                        <i class="fas fa-text-height"></i>
+                        <span>Text size</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="test-container">
+            <!-- Passage Section -->
+            <div class="passage-container" id="passage-container">
+                <div class="sectionRubric">
+                    <h2>Reading Passage 3</h2>
+                    <p>You should spend about 20 minutes on Questions 27-40, which are based on Reading Passage 3.</p>
+                </div>
+                <div class="highlight-toolbar" id="highlightToolbar">
+                    <button class="highlight-color yellow" data-color="yellow" title="Yellow highlight"></button>
+                    <button class="highlight-color green" data-color="green" title="Green highlight"></button>
+                    <button class="highlight-color pink" data-color="pink" title="Pink highlight"></button>
+                    <button class="highlight-color blue" data-color="blue" title="Blue highlight"></button>
+                    <button class="remove" title="Remove highlight"><i class="fas fa-times"></i></button>
+                </div>
+                <div id="passageContent">
+                    <h2 class="text-center text-xl font-bold text-gray-800">The tuatara—past and future</h2>
+                    <p>The New Zealand species of lizard, the tuatara, is firmly embedded in the national psyche: an icon for today which dates from the age of dinosaurs; an ancient reptile commemorated on the back of the five cent coin. New Zealanders feel an affinity with the tuatara, and accept that active conservation management is required to ensure it will be among the legacies left to future generations.</p>
+                    <p>When European explorers reached New Zealand in 1769 they found two large islands, which together they called the 'mainland', and many tiny offshore islands around the coast. The naturalists who came with the explorers disregarded the tuatara, though it is improbable none were seen. Only several decades later did a tuatara specimen reach the British Museum, where it was eventually classified as just another type of lizard. One of the first scientists who realized that aspects of tuatara anatomy were odd—unchanged for tens of thousands of years—was Albert Gunther in 1876. Gunther believed the tuatara was one of the most valuable objects in zoological anatomical collections, and also noted, in passing, the reptile was likely to become extinct. From today's perspective, it is striking that Gunther expressed no concern about the probable demise of the tuatara. He and his contemporaries were products of their age, strongly influenced by Charles Darwin's theory, which had only recently been published. Their views were something like this: Extinction is a natural process. It is sad that species disappear, but that is part of nature.</p>
+                    <p>There is a second important aspect of Gunther's work. He recorded, correctly, that some of the mammals introduced by Europeans were predators of the tuatara—particularly rats. But what he did not realise was that New Zealand has two species of rat, both introduced, both with an appetite for tuatara: the ship's rat came with European explorers and settlers, but the kiore rat had already been in the country for hundreds of years, brought by Polynesians from the Pacific Islands. Gunther failed to recognise the distinction, believing all rats to be a relatively recent introduction.</p>
+                    <p>Little further research was conducted until Ian Crook of the NZ Wildlife Service published his findings in 1973, which can be summarised as follows. Tuatara thrive on offshore islands with no rats. Tuatara never survived on islands with ship's rats. On a few islands, small and declining populations of tuatara occur with the kiore. This should not be seen, however, as evidence that tuatara and kiore can coexist. Rather, Crook proposed, kiore probably only arrived recently on such islands, and thus the small populations represent extinctions in progress.</p>
+                    <p>Throughout the 1990s, Richard Holdaway and his colleagues at Victoria University in Wellington documented the surprising discovery that kiore probably arrived about 1800 years ago, although the human population of New Zealand is thought to be no older than 800 years. How is this possible? Presumably, Holdaway argued, the kiore were brought by Polynesian explorers who visited the country but did not settle. Thereafter, the rats were agents of ecological warfare, exterminating perhaps 1000-3000 species. Thus, tuatara and many other species were already rare or extinct when permanent human inhabitants—the Maori—arrived around 1300. This hypothesis is still being debated, but the evidence continues to accumulate in its favour.</p>
+                    <p>Conservation practice has changed dramatically since Crook's findings were published in 1973. Eradication of rats from any given environment was believed to be virtually impossible until about 1980, but since then has become routine. Enormous conservation benefits are accruing as newly rat-free offshore islands are providing sanctuaries for the country's rarest species. In 1995, for example, Nicola Nelson of the Department of Conservation established 68 tuatara on Ti Island. Since then, four more populations of tuatara have been established elsewhere under similar conditions. Today, numbers of tuatara are still a fraction of what they once were, but for the first time in 1800 years the decline has been reversed.</p>
+                    <p>While the recovery of rare species is itself a good thing, the truly significant outcome of this research is that it liberates the imagination. If we can remove predatory introduced mammals from islands, why not from the mainland too? Perhaps the questions we ask should demonstrate even more visionary ambition. Can non-mammalian pests also be removed from the mainland? Our rivers, for example, are full of surrogate rats, in the form of introduced species of fish called trout. Some day more people will understand that trout have replaced a whole native fauna in our waterways, just as rats replaced tuatara on the mainland. Will such knowledge lead to the creation of mainland aquatic islands where we can once again establish those species of indigenous fish that used to live in our rivers? Similarly, can bellbirds and tuis replace birds like starlings and mynahs?</p>
+                    <p>The answers to such questions are uncertain, and opposing sides will doubtless be fiercely debated. But the role of scientific knowledge in illuminating the past will be crucial. Just as we now no longer tolerate extinction, in the future we may no longer accept a mainland devoid of the biological wonders of our past such as tuatara. Conservation is thus not primarily about the past but about imagining and then creating the future we wish for our children and ourselves. For 80 million years until humans arrived, tuatara occurred throughout New Zealand—might they do so again?</p>
+                </div>
+            </div>
+            <!-- Divider -->
+            <div class="divider" id="divider">
+                <div class="divider-handle"></div>
+            </div>
+            <!-- Questions Section -->
+            <div class="questions-container" id="questions-container">
+                <!-- Questions 27-31 - Multiple Choice -->
+                <div class="question">
+                    <div class="question-rubric">
+                        <h3>Questions 27-31</h3>
+                        <p>Choose the correct letter, <strong>A, B, C</strong> or <strong>D</strong>.</p>
+                        <p>Write the correct letter in boxes <strong>27-31</strong> on your answer sheet.</p>
+                    </div>
+                    <div class="question-content">
+                        <div class="question-item">
+                            <p><span class="question-number">27</span> What are we told about the Europeans who arrived in 1769?</p>
+                            <ul class="question-options">
+                                <li>
+                                    <input type="radio" name="q27" id="q27_A" value="A">
+                                    <label for="q27_A">A They thought there was only one large island.</label>
+                                </li>
+                                <li>
+                                    <input type="radio" name="q27" id="q27_B" value="B">
+                                    <label for="q27_B">B They had not come to study natural history.</label>
+                                </li>
+                                <li>
+                                    <input type="radio" name="q27" id="q27_C" value="C">
+                                    <label for="q27_C">C They had no interest in the tuatara.</label>
+                                </li>
+                                <li>
+                                    <input type="radio" name="q27" id="q27_D" value="D">
+                                    <label for="q27_D">D They sent a tuatara to the British Museum.</label>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="question-item">
+                            <p><span class="question-number">28</span> What does the writer say about Albert Gunther in paragraph 3?</p>
+                            <ul class="question-options">
+                                <li>
+                                    <input type="radio" name="q28" id="q28_A" value="A">
+                                    <label for="q28_A">A He believed the tuatara could fetch a high price.</label>
+                                </li>
+                                <li>
+                                    <input type="radio" name="q28" id="q28_B" value="B">
+                                    <label for="q28_B">B He was typical of his generation of scientists.</label>
+                                </li>
+                                <li>
+                                    <input type="radio" name="q28" id="q28_C" value="C">
+                                    <label for="q28_C">C He disagreed with Charles Darwin's theory.</label>
+                                </li>
+                                <li>
+                                    <input type="radio" name="q28" id="q28_D" value="D">
+                                    <label for="q28_D">D He wanted to stop the tuatara becoming extinct.</label>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="question-item">
+                            <p><span class="question-number">29</span> What did Albert Gunther think about the rats in New Zealand?</p>
+                            <ul class="question-options">
+                                <li>
+                                    <input type="radio" name="q29" id="q29_A" value="A">
+                                    <label for="q29_A">A They did not eat the tuatara.</label>
+                                </li>
+                                <li>
+                                    <input type="radio" name="q29" id="q29_B" value="B">
+                                    <label for="q29_B">B There was one species of rat.</label>
+                                </li>
+                                <li>
+                                    <input type="radio" name="q29" id="q29_C" value="C">
+                                    <label for="q29_C">C There had always been rats in New Zealand.</label>
+                                </li>
+                                <li>
+                                    <input type="radio" name="q29" id="q29_D" value="D">
+                                    <label for="q29_D">D They were killed by Polynesians.</label>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="question-item">
+                            <p><span class="question-number">30</span> What did Ian Crook conclude from his research?</p>
+                            <ul class="question-options">
+                                <li>
+                                    <input type="radio" name="q30" id="q30_A" value="A">
+                                    <label for="q30_A">A Tuatara are safe on small islands.</label>
+                                </li>
+                                <li>
+                                    <input type="radio" name="q30" id="q30_B" value="B">
+                                    <label for="q30_B">B Ship's rats kill more tuatara than kiore.</label>
+                                </li>
+                                <li>
+                                    <input type="radio" name="q30" id="q30_C" value="C">
+                                    <label for="q30_C">C Kiore cannot swim to offshore islands.</label>
+                                </li>
+                                <li>
+                                    <input type="radio" name="q30" id="q30_D" value="D">
+                                    <label for="q30_D">D Rats and tuatara cannot live together.</label>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="question-item">
+                            <p><span class="question-number">31</span> What were the findings of Richard Holdaway's research?</p>
+                            <ul class="question-options">
+                                <li>
+                                    <input type="radio" name="q31" id="q31_A" value="A">
+                                    <label for="q31_A">A Maori settled more recently than previously thought.</label>
+                                </li>
+                                <li>
+                                    <input type="radio" name="q31" id="q31_B" value="B">
+                                    <label for="q31_B">B The first Polynesian explorer formed permanent settlements.</label>
+                                </li>
+                                <li>
+                                    <input type="radio" name="q31" id="q31_C" value="C">
+                                    <label for="q31_C">C Ship's rats are the oldest rat species in the country.</label>
+                                </li>
+                                <li>
+                                    <input type="radio" name="q31" id="q31_D" value="D">
+                                    <label for="q31_D">D Rats caused extinctions before any humans settled.</label>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- Questions 32-35 - Yes/No/Not Given -->
+                <div class="question">
+                    <div class="question-rubric">
+                        <h3>Questions 32-35</h3>
+                        <p>Do the following statements agree with the claims of the writer in Reading Passage 3?</p>
+                        <p>In boxes <strong>32-35</strong> on your answer sheet, write</p>
+                        <p><strong>YES</strong> if the statement agrees with the claims of the writer</p>
+                        <p><strong>NO</strong> if the statement contradicts the claims of the writer</p>
+                        <p><strong>NOT GIVEN</strong> if it is impossible to say what the writer thinks about this</p>
+                    </div>
+                    <div class="question-content">
+                        <div class="yes-no-option">
+                            <p><span class="question-number">3</span> The available research supports Holdaway's theory but it has not been proved.</p>
+                            <select name="q32" id="q32">
+                                <option value="">--</option>
+                                <option value="YES">YES</option>
+                                <option value="NO">NO</option>
+                                <option value="NOT GIVEN">NOT GIVEN</option>
+                            </select>
+                        </div>
+                        <div class="yes-no-option">
+                            <p><span class="question-number">4</span> Nowadays, it is possible to totally destroy a population of rats on a small island.</p>
+                            <select name="q33" id="q33">
+                                <option value="">--</option>
+                                <option value="YES">YES</option>
+                                <option value="NO">NO</option>
+                                <option value="NOT GIVEN">NOT GIVEN</option>
+                            </select>
+                        </div>
+                        <div class="yes-no-option">
+                            <p><span class="question-number">34</span> Crook was the first person to recognize the potential of offshore islands as sanctuaries.</p>
+                            <select name="q34" id="q34">
+                                <option value="">--</option>
+                                <option value="YES">YES</option>
+                                <option value="NO">NO</option>
+                                <option value="NOT GIVEN">NOT GIVEN</option>
+                            </select>
+                        </div>
+                        <div class="yes-no-option">
+                            <p><span class="question-number">35</span> Tuatara numbers are continuing to fall.</p>
+                            <select name="q35" id="q35">
+                                <option value="">--</option>
+                                <option value="YES">YES</option>
+                                <option value="NO">NO</option>
+                                <option value="NOT GIVEN">NOT GIVEN</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <!-- Questions 36-40 - Summary Completion -->
+                <div class="question">
+                    <div class="question-rubric">
+                        <h3>Questions 36-40</h3>
+                        <p>Complete the summary using the list of words, <strong>A-H</strong>, below.</p>
+                        <p>Write the correct letter, <strong>A-H</strong>, in boxes <strong>36-40</strong> on your answer sheet.</p>
+                        <p class="text-center font-bold">What conclusions can we draw?</p>
+                    </div>
+                    <div class="question-content">
+                        <div class="summary-completion-container">
+                            <div class="summary-text">
+                                <p>The most important result of the tuatara research is that it frees our <span class="summary-drop-zone" data-q-start="36" data-dnd-group="summary-36-40">36</span>. Should we now go further and consider reintroducing <span class="summary-drop-zone" data-q-start="37" data-dnd-group="summary-36-40">37</span> to our mainland rivers? For example, there are many similarities between rats and <span class="summary-drop-zone" data-q-start="38" data-dnd-group="summary-36-40">38</span>. Perhaps our children will come to believe in the <span class="summary-drop-zone" data-q-start="39" data-dnd-group="summary-36-40">39</span> of species, in the same way that our generation refuses to accept <span class="summary-drop-zone" data-q-start="40" data-dnd-group="summary-36-40">40</span>.</p>
+                            </div>
+                            <div class="summary-options-bank" id="optionsBank">
+                                <div class="drag-item" draggable="true" data-value="A" id="option-A">natural evolution</div>
+                                <div class="drag-item" draggable="true" data-value="B" id="option-B">imagination</div>
+                                <div class="drag-item" draggable="true" data-value="C" id="option-C">indigenous plants</div>
+                                <div class="drag-item" draggable="true" data-value="D" id="option-D">trout</div>
+                                <div class="drag-item" draggable="true" data-value="E" id="option-E">pollution</div>
+                                <div class="drag-item" draggable="true" data-value="F" id="option-F">possibility</div>
+                                <div class="drag-item" draggable="true" data-value="G" id="option-G">native fish</div>
+                                <div class="drag-item" draggable="true" data-value="H" id="option-H">extinction</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer -->
+        <footer class="footer">
+            <nav class="nav-row perScorableItem" aria-label="Questions">
+                <div class="footer__questionWrapper selected multiple" role="tablist">
+                    <button role="tab" class="footer__questionNo" data-sectionid="128121930" tabindex="-1">
+                        <span>
+                            <span aria-hidden="true" class="section-prefix">Part </span>
+                            <span class="sectionNr" aria-hidden="true">3</span>
+                        </span>
+                    </button>
+                    <div class="footer__subquestionWrapper">
+                        <button class="subQuestion" data-contentrevisionid="128121896" data-ordernumber="27" data-sectionid="128121930" tabindex="0">
+                            <span class="sr-only">Question 27</span>
+                            <span aria-hidden="true">27</span>
+                            <span class="sr-only">Not attempted</span>
+                        </button>
+                        <button class="subQuestion" data-contentrevisionid="128121896" data-ordernumber="28" data-sectionid="128121930" tabindex="0">
+                            <span class="sr-only">Question 28</span>
+                            <span aria-hidden="true">28</span>
+                            <span class="sr-only">Not attempted</span>
+                        </button>
+                        <button class="subQuestion" data-contentrevisionid="128121896" data-ordernumber="29" data-sectionid="128121930" tabindex="0">
+                            <span class="sr-only">Question 29</span>
+                            <span aria-hidden="true">29</span>
+                            <span class="sr-only">Not attempted</span>
+                        </button>
+                        <button class="subQuestion" data-contentrevisionid="128121896" data-ordernumber="30" data-sectionid="128121930" tabindex="0">
+                            <span class="sr-only">Question 30</span>
+                            <span aria-hidden="true">30</span>
+                            <span class="sr-only">Not attempted</span>
+                        </button>
+                        <button class="subQuestion" data-contentrevisionid="128121896" data-ordernumber="31" data-sectionid="128121930" tabindex="0">
+                            <span class="sr-only">Question 31</span>
+                            <span aria-hidden="true">31</span>
+                            <span class="sr-only">Not attempted</span>
+                        </button>
+                        <button class="subQuestion" data-contentrevisionid="128121896" data-ordernumber="32" data-sectionid="128121930" tabindex="0">
+                            <span class="sr-only">Question 32</span>
+                            <span aria-hidden="true">32</span>
+                            <span class="sr-only">Not attempted</span>
+                        </button>
+                        <button class="subQuestion" data-contentrevisionid="128121896" data-ordernumber="33" data-sectionid="128121930" tabindex="0">
+                            <span class="sr-only">Question 33</span>
+                            <span aria-hidden="true">33</span>
+                            <span class="sr-only">Not attempted</span>
+                        </button>
+                        <button class="subQuestion" data-contentrevisionid="128121896" data-ordernumber="34" data-sectionid="128121930" tabindex="0">
+                            <span class="sr-only">Question 34</span>
+                            <span aria-hidden="true">34</span>
+                            <span class="sr-only">Not attempted</span>
+                        </button>
+                        <button class="subQuestion" data-contentrevisionid="128121896" data-ordernumber="35" data-sectionid="128121930" tabindex="0">
+                            <span class="sr-only">Question 35</span>
+                            <span aria-hidden="true">35</span>
+                            <span class="sr-only">Not attempted</span>
+                        </button>
+                        <button class="subQuestion" data-contentrevisionid="128121896" data-ordernumber="36" data-sectionid="128121930" tabindex="0">
+                            <span class="sr-only">Question 36</span>
+                            <span aria-hidden="true">36</span>
+                            <span class="sr-only">Not attempted</span>
+                        </button>
+                        <button class="subQuestion" data-contentrevisionid="128121896" data-ordernumber="37" data-sectionid="128121930" tabindex="0">
+                            <span class="sr-only">Question 37</span>
+                            <span aria-hidden="true">37</span>
+                            <span class="sr-only">Not attempted</span>
+                        </button>
+                        <button class="subQuestion" data-contentrevisionid="128121896" data-ordernumber="38" data-sectionid="128121930" tabindex="0">
+                            <span class="sr-only">Question 38</span>
+                            <span aria-hidden="true">38</span>
+                            <span class="sr-only">Not attempted</span>
+                        </button>
+                        <button class="subQuestion" data-contentrevisionid="128121896" data-ordernumber="39" data-sectionid="128121930" tabindex="0">
+                            <span class="sr-only">Question 39</span>
+                            <span aria-hidden="true">39</span>
+                            <span class="sr-only">Not attempted</span>
+                        </button>
+                        <button class="subQuestion" data-contentrevisionid="128121896" data-ordernumber="40" data-sectionid="128121930" tabindex="0">
+                            <span class="sr-only">Question 40</span>
+                            <span aria-hidden="true">40</span>
+                            <span class="sr-only">Not attempted</span>
+                        </button>
+                    </div>
+                </div>
+                <button id="deliver-button" aria-label="Review your answers" class="footer__deliverButton">
+                    <i class="fas fa-check"></i> Submit
+                </button>
+            </nav>
+        </footer>
+    </div>
+    <!-- Submission Modal -->
+    <div class="submission-modal" id="submissionModal">
+        <div class="submission-content">
+            <h2 id="submissionTitle">Test Results</h2>
+            <div class="score-display">
+                <div>Your Score:</div>
+                <div class="score-number" id="userScore">0</div>
+                <div class="score-total">out of <span id="totalQuestions">14</span></div>
+                <div class="band-score" id="bandScore">Band: 0.0</div>
+                <div class="performance-rating" id="performanceRating">Poor - Needs Improvement</div>
+            </div>
+            <div class="time-spent" id="timeSpent"></div>
+            <p id="submissionMessage">Here are your answers with the correct solutions:</p>
+            <div class="answers-section">
+                <h3>Your Answers:</h3>
+                <div id="answersList"></div>
+            </div>
+            <div class="submission-buttons">
+                <button class="confirm" id="closeSubmission">Close</button>
+            </div>
+        </div>
+    </div>
+    <!-- Answer Comparison -->
+    <div class="answer-comparison" id="answerComparison">
+        <h3>Answer Comparison</h3>
+        <p>Your answers are highlighted below. Correct answers are marked in <span class="correct-highlight">green</span>, incorrect answers in <span class="incorrect-highlight">red</span>.</p>
+    </div>
+    <script>
+        // Correct answers with detailed explanations
+        const correctAnswers = {
+            27: "C",
+            28: "B",
+            29: "B",
+            30: "D",
+            31: "D",
+            32: "YES",
+            33: "YES",
+            34: "NO",
+            35: "NO",
+            36: "B",
+            37: "G",
+            38: "D",
+            39: "F",
+            40: "H"
+        };
+
+        // Detailed answer explanations
+        const answerExplanations = {
+            27: "C - They had no interest in the tuatara.",
+            28: "B - He was typical of his generation of scientists.",
+            29: "B - There was one species of rat.",
+            30: "D - Rats and tuatara cannot live together.",
+            31: "D - Rats caused extinctions before any humans settled.",
+            32: "YES - The hypothesis is still being debated, but evidence continues to accumulate in its favour.",
+            33: "YES - Eradication of rats has become routine since 1980.",
+            34: "NO - The text does not state that Crook was the first to recognize this potential.",
+            35: "NO - For the first time in 1800 years the decline has been reversed.",
+            36: "B (imagination) - The research liberates the imagination.",
+            37: "G (native fish) - Reintroducing native fish to mainland rivers.",
+            38: "D (trout) - Similarities between rats and trout.",
+            39: "F (possibility) - Believe in the possibility of species.",
+            40: "H (extinction) - Refuses to accept extinction."
+        };
+
+        // Timer functionality
+        let totalSeconds = 0;
+        const timerElement = document.getElementById('testTimer');
+        let testSubmitted = false;
+        let userAnswers = {};
+        let startTime = new Date();
+        let resultsShown = false;
+
+        // Drag and Drop Logic
+        let draggedItem = null;
+        const dropZones = document.querySelectorAll('.summary-drop-zone');
+        const dragItems = document.querySelectorAll('.drag-item');
+        const optionsBank = document.getElementById('optionsBank');
+        const initialOrder = Array.from(optionsBank.children).map(el => el.dataset.value);
+
+        dragItems.forEach(item => {
+            item.addEventListener('dragstart', function(e) {
+                draggedItem = this;
+                this.classList.add('dragging');
+                e.dataTransfer.effectAllowed = 'move';
+                e.dataTransfer.setData('text/html', this.outerHTML);
+            });
+
+            item.addEventListener('dragend', function() {
+                this.classList.remove('dragging');
+                draggedItem = null;
+            });
+        });
+
+        const handleDropOnZone = (zone, e) => {
+            e.preventDefault();
+            zone.classList.remove('drop-hover');
+            if (!draggedItem) return;
+
+            const originalParent = draggedItem.parentElement;
+            const existingItem = zone.querySelector('.drag-item');
+
+            if (existingItem) {
+                originalParent.appendChild(existingItem);
+            } else if (originalParent.classList.contains('summary-drop-zone')) {
+                originalParent.classList.remove('filled');
+            }
+
+            zone.innerHTML = '';
+            zone.appendChild(draggedItem);
+            zone.classList.add('filled');
+
+            const questionNumber = zone.dataset.qStart;
+            const questionButton = document.querySelector(`.subQuestion[data-ordernumber="${questionNumber}"]`);
+            if (questionButton) questionButton.classList.add('attempted');
+        };
+
+        dropZones.forEach(zone => {
+            zone.addEventListener('dragenter', e => {
+                e.preventDefault();
+                zone.classList.add('drop-hover');
+            });
+            zone.addEventListener('dragleave', () => zone.classList.remove('drop-hover'));
+            zone.addEventListener('dragover', e => {
+                e.preventDefault();
+                e.dataTransfer.dropEffect = 'move';
+            });
+            zone.addEventListener('drop', e => handleDropOnZone(zone, e));
+        });
+
+        const handleDropOnBank = (bank, e) => {
+            e.preventDefault();
+            bank.classList.remove('drop-hover');
+            if (!draggedItem) return;
+
+            const originalParent = draggedItem.parentElement;
+            if (originalParent.classList.contains('summary-drop-zone')) {
+                originalParent.classList.remove('filled');
+            }
+
+            const draggedValue = draggedItem.dataset.value;
+            const draggedIndex = initialOrder.indexOf(draggedValue);
+            let inserted = false;
+
+            for (let i = 0; i < bank.children.length; i++) {
+                const childValue = bank.children[i].dataset.value;
+                const childIndex = initialOrder.indexOf(childValue);
+                if (draggedIndex < childIndex) {
+                    bank.insertBefore(draggedItem, bank.children[i]);
+                    inserted = true;
+                    break;
+                }
+            }
+            if (!inserted) bank.appendChild(draggedItem);
+        };
+
+        optionsBank.addEventListener('dragenter', e => {
+            e.preventDefault();
+            optionsBank.classList.add('drop-hover');
+        });
+        optionsBank.addEventListener('dragleave', () => optionsBank.classList.remove('drop-hover'));
+        optionsBank.addEventListener('dragover', e => {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+        });
+        optionsBank.addEventListener('drop', e => handleDropOnBank(optionsBank, e));
+
+        function updateTimer() {
+            if (testSubmitted) return;
+            const minutes = Math.floor(totalSeconds / 60);
+            const seconds = totalSeconds % 60;
+            timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            totalSeconds++;
+        }
+
+        function disableAllInputs() {
+            document.querySelectorAll('input[type="radio"], select').forEach(input => {
+                input.disabled = true;
+            });
+            document.getElementById('deliver-button').disabled = true;
+            document.removeEventListener('mouseup', handleTextSelection);
+
+            document.querySelectorAll('.drag-item').forEach(item => {
+                item.draggable = false;
+                item.style.cursor = 'default';
+            });
+        }
+
+        function showSubmissionModal(title, message) {
+            const modal = document.getElementById('submissionModal');
+            document.getElementById('submissionTitle').textContent = title;
+            document.getElementById('submissionMessage').textContent = message;
+
+            const endTime = new Date();
+            const timeDiff = endTime - startTime;
+            const minutes = Math.floor(timeDiff / 60000);
+            const seconds = Math.floor((timeDiff % 60000) / 1000);
+            document.getElementById('timeSpent').textContent = `Time spent: ${minutes}m ${seconds}s`;
+
+            const answersList = document.getElementById('answersList');
+            answersList.innerHTML = '';
+            let score = 0;
+            userAnswers = {};
+
+            // Multiple Choice (27-31)
+            for (let i = 27; i <= 31; i++) {
+                const selectedOption = document.querySelector(`input[name="q${i}"]:checked`)?.value || 'Not answered';
+                userAnswers[i] = selectedOption;
+                const correctOption = correctAnswers[i];
+                const isCorrect = selectedOption === correctOption;
+                if (isCorrect) score++;
+                const answerItem = document.createElement('div');
+                answerItem.className = `answer-item ${isCorrect ? 'correct' : 'incorrect'}`;
+                answerItem.innerHTML = `
+                    <div class="answer-text">Question ${i}: ${selectedOption}</div>
+                    <span class="${isCorrect ? 'correct-answer' : 'incorrect-answer'}">(Correct answer: ${correctOption})</span>
+                    <span class="answer-status ${isCorrect ? 'correct-status' : 'incorrect-status'}">
+                        ${isCorrect ? '✓' : '✗'}
+                    </span>
+                    <div style="margin-top: 0.5rem; font-size: 0.9rem; color: #6b7280; font-style: italic;">
+                        ${answerExplanations[i]}
+                    </div>
+                `;
+                answersList.appendChild(answerItem);
+            }
+
+            // Yes/No/Not Given (32-35)
+            for (let i = 32; i <= 35; i++) {
+                const select = document.querySelector(`select[name="q${i}"]`);
+                const userAnswer = select.value || 'Not answered';
+                userAnswers[i] = userAnswer;
+                const correctAnswer = correctAnswers[i];
+                const isCorrect = userAnswer === correctAnswer;
+                if (isCorrect) score++;
+                const answerItem = document.createElement('div');
+                answerItem.className = `answer-item ${isCorrect ? 'correct' : 'incorrect'}`;
+                answerItem.innerHTML = `
+                    <div class="answer-text">Question ${i}: ${userAnswer}</div>
+                    <span class="${isCorrect ? 'correct-answer' : 'incorrect-answer'}">(Correct answer: ${correctAnswer})</span>
+                    <span class="answer-status ${isCorrect ? 'correct-status' : 'incorrect-status'}">
+                        ${isCorrect ? '✓' : '✗'}
+                    </span>
+                    <div style="margin-top: 0.5rem; font-size: 0.9rem; color: #6b7280; font-style: italic;">
+                        ${answerExplanations[i]}
+                    </div>
+                `;
+                answersList.appendChild(answerItem);
+            }
+
+            // Summary Completion (36-40)
+            for (let i = 36; i <= 40; i++) {
+                const dropZone = document.querySelector(`[data-q-start="${i}"]`);
+                const dragItem = dropZone ? dropZone.querySelector('.drag-item') : null;
+                const userAnswer = dragItem ? dragItem.dataset.value : 'Not answered';
+                userAnswers[i] = userAnswer;
+                const correctAnswer = correctAnswers[i];
+                const isCorrect = userAnswer === correctAnswer;
+                if (isCorrect) score++;
+                const answerItem = document.createElement('div');
+                answerItem.className = `answer-item ${isCorrect ? 'correct' : 'incorrect'}`;
+                answerItem.innerHTML = `
+                    <div class="answer-text">Question ${i}: ${userAnswer}</div>
+                    <span class="${isCorrect ? 'correct-answer' : 'incorrect-answer'}">(Correct answer: ${correctAnswer})</span>
+                    <span class="answer-status ${isCorrect ? 'correct-status' : 'incorrect-status'}">
+                        ${isCorrect ? '✓' : '✗'}
+                    </span>
+                    <div style="margin-top: 0.5rem; font-size: 0.9rem; color: #6b7280; font-style: italic;">
+                        ${answerExplanations[i]}
+                    </div>
+                `;
+                answersList.appendChild(answerItem);
+            }
+
+            // Update score display
+            document.getElementById('userScore').textContent = score;
+            document.getElementById('totalQuestions').textContent = "14";
+
+            // Calculate IELTS band score
+            const bandScore = calculateBandScore(score);
+            document.getElementById('bandScore').textContent = `Band: ${bandScore.toFixed(1)}`;
+
+            // Performance rating
+            const percentage = (score / 14) * 100;
+            let rating, ratingClass;
+            if (score >= 13) {
+                rating = "Excellent!";
+                ratingClass = "excellent";
+            } else if (score >= 11) {
+                rating = "Very Good";
+                ratingClass = "very-good";
+            } else if (score >= 9) {
+                rating = "Good";
+                ratingClass = "good";
+            } else if (score >= 7) {
+                rating = "Fair";
+                ratingClass = "fair";
+            } else {
+                rating = "Poor - Needs Improvement";
+                ratingClass = "poor";
+            }
+            const ratingElement = document.getElementById('performanceRating');
+            ratingElement.textContent = rating;
+            ratingElement.className = `performance-rating ${ratingClass}`;
+
+            if (testSubmitted) {
+                highlightAnswers(correctAnswers);
+            }
+
+            modal.style.display = 'flex';
+            resultsShown = true;
+            const submitButton = document.getElementById('deliver-button');
+            submitButton.innerHTML = '<i class="fas fa-eye"></i> Show My Results';
+            submitButton.disabled = false;
+        }
+
+        function calculateBandScore(score) {
+            if (score >= 13) return 9.0;
+            if (score >= 12) return 8.5;
+            if (score >= 11) return 8.0;
+            if (score >= 10) return 7.5;
+            if (score >= 9) return 7.0;
+            if (score >= 8) return 6.5;
+            if (score >= 7) return 6.0;
+            if (score >= 6) return 5.5;
+            if (score >= 5) return 5.0;
+            return 0.0;
+        }
+
+        function highlightAnswers(correctAnswers) {
+            // Multiple Choice (27-31)
+            for (let i = 27; i <= 31; i++) {
+                const selectedOption = userAnswers[i];
+                const correctOption = correctAnswers[i];
+                document.querySelectorAll(`input[name="q${i}"]`).forEach(radio => {
+                    radio.classList.remove('correct', 'incorrect');
+                    if (radio.checked) {
+                        radio.classList.add(selectedOption === correctOption ? 'correct' : 'incorrect');
+                    }
+                    const label = radio.nextElementSibling;
+                    const feedback = document.createElement('span');
+                    feedback.className = `dropdown-answer ${radio.value === correctOption ? 'correct' : 'incorrect'}`;
+                    feedback.textContent = radio.value === correctOption ? '✓ Correct' : `✗`;
+                    if (!label.nextElementSibling || !label.nextElementSibling.classList.contains('dropdown-answer')) {
+                        label.parentNode.appendChild(feedback);
+                    }
+                });
+            }
+
+            // Yes/No/Not Given (32-35)
+            for (let i = 32; i <= 35; i++) {
+                const select = document.querySelector(`select[name="q${i}"]`);
+                const userAnswer = userAnswers[i];
+                const correctAnswer = correctAnswers[i];
+                select.classList.remove('correct', 'incorrect');
+                if (userAnswer && userAnswer !== 'Not answered') {
+                    select.classList.add(userAnswer === correctAnswer ? 'correct' : 'incorrect');
+                    const feedback = document.createElement('span');
+                    feedback.className = `dropdown-answer ${userAnswer === correctAnswer ? 'correct' : 'incorrect'}`;
+                    feedback.textContent = userAnswer === correctAnswer ? '✓ Correct' : `✗ Correct: ${correctAnswer}`;
+                    if (!select.nextElementSibling || !select.nextElementSibling.classList.contains('dropdown-answer')) {
+                        select.parentNode.appendChild(feedback);
+                    }
+                }
+            }
+
+            // Summary Completion (36-40)
+            for (let i = 36; i <= 40; i++) {
+                const dropZone = document.querySelector(`[data-q-start="${i}"]`);
+                const userAnswer = userAnswers[i];
+                const correctAnswer = correctAnswers[i];
+
+                if (dropZone) {
+                    dropZone.classList.remove('correct', 'incorrect');
+                    if (userAnswer && userAnswer !== 'Not answered') {
+                        dropZone.classList.add(userAnswer === correctAnswer ? 'correct' : 'incorrect');
+
+                        const feedback = document.createElement('span');
+                        feedback.className = `summary-feedback ${userAnswer === correctAnswer ? 'correct' : 'incorrect'}`;
+                        feedback.textContent = userAnswer === correctAnswer ? '✓ Correct' : `✗ Correct: ${correctAnswer}`;
+
+                        const existingFeedback = dropZone.parentNode.querySelector('.summary-feedback');
+                        if (existingFeedback) existingFeedback.remove();
+
+                        dropZone.parentNode.appendChild(feedback);
+                    }
+                }
+            }
+
+            document.getElementById('answerComparison').style.display = 'block';
+        }
+
+        // Submission Handling
+        document.getElementById('deliver-button').addEventListener('click', function() {
+            if (resultsShown) {
+                document.getElementById('submissionModal').style.display = 'flex';
+                return;
+            }
+            if (testSubmitted) return;
+            if (confirm('Are you sure you want to submit your test? You won\'t be able to make changes after submission.')) {
+                clearInterval(timerInterval);
+                testSubmitted = true;
+                disableAllInputs();
+                showSubmissionModal('Test Submitted', 'Thank you for completing the test.');
+            }
+        });
+
+        document.getElementById('closeSubmission').addEventListener('click', function() {
+            document.getElementById('submissionModal').style.display = 'none';
+            highlightAnswers(correctAnswers);
+        });
+
+        const timerInterval = setInterval(updateTimer, 1000);
+
+        // Settings Modal - triggered by right-clicking on contrast toggle
+        const settingsModal = document.getElementById('settingsModal');
+        const settingsClose = document.getElementById('settingsClose');
+        
+        document.getElementById('contrastToggle').addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            settingsModal.style.display = 'flex';
+        });
+
+        settingsClose.addEventListener('click', function() {
+            settingsModal.style.display = 'none';
+        });
+
+        window.addEventListener('click', function(event) {
+            if (event.target === settingsModal) {
+                settingsModal.style.display = 'none';
+            }
+            if (event.target === document.getElementById('submissionModal')) {
+                document.getElementById('submissionModal').style.display = 'none';
+            }
+        });
+
+        // Draggable Divider
+        const divider = document.getElementById('divider');
+        const passageContainer = document.getElementById('passage-container');
+        const questionsContainer = document.getElementById('questions-container');
+        let isDragging = false;
+        let startX, startPassageWidth;
+
+        divider.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            startX = e.clientX;
+            startPassageWidth = parseInt(document.defaultView.getComputedStyle(passageContainer).width, 10);
+            document.body.style.cursor = 'col-resize';
+            document.addEventListener('mousemove', onMouseMove);
+            document.addEventListener('mouseup', onMouseUp);
+            e.preventDefault();
+        });
+
+        function onMouseMove(e) {
+            if (!isDragging) return;
+            const containerWidth = document.querySelector('.test-container').offsetWidth;
+            const newPassageWidth = startPassageWidth + e.clientX - startX;
+            const minWidth = containerWidth * 0.3;
+            const maxWidth = containerWidth * 0.7;
+            if (newPassageWidth >= minWidth && newPassageWidth <= maxWidth) {
+                passageContainer.style.width = `${newPassageWidth}px`;
+            }
+        }
+
+        function onMouseUp() {
+            isDragging = false;
+            document.body.style.cursor = '';
+            document.removeEventListener('mousemove', onMouseMove);
+            document.removeEventListener('mouseup', onMouseUp);
+        }
+
+        divider.addEventListener('selectstart', (e) => {
+            if (isDragging) e.preventDefault();
+        });
+
+        // Question Navigation
+        document.querySelectorAll('.subQuestion').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.subQuestion').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                this.classList.add('active');
+                const questionNumber = parseInt(this.textContent.trim());
+                if (questionNumber >= 27 && questionNumber <= 31) {
+                    document.querySelector('.question:nth-of-type(1)').scrollIntoView({ behavior: 'smooth' });
+                } else if (questionNumber >= 32 && questionNumber <= 35) {
+                    document.querySelector('.question:nth-of-type(2)').scrollIntoView({ behavior: 'smooth' });
+                } else if (questionNumber >= 36 && questionNumber <= 40) {
+                    document.querySelector('.question:nth-of-type(3)').scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Highlighting
+        const highlightToolbar = document.getElementById('highlightToolbar');
+        let selectedText = '';
+        let selectedRange = null;
+        let currentHighlightColor = null;
+
+        document.querySelectorAll('#passageContent, .questions-container').forEach(element => {
+            element.style.userSelect = 'text';
+            element.style.webkitUserSelect = 'text';
+        });
+
+        function handleTextSelection() {
+            const selection = window.getSelection();
+            selectedText = selection.toString().trim();
+            if (selectedText.length > 0 && isTextInContent(selection)) {
+                selectedRange = selection.getRangeAt(0);
+                const rangeRect = selectedRange.getBoundingClientRect();
+                highlightToolbar.style.display = 'flex';
+                highlightToolbar.style.top = `${rangeRect.top + window.scrollY - 45}px`;
+                highlightToolbar.style.left = `${rangeRect.left + window.scrollX + (rangeRect.width / 2)}px`;
+            } else {
+                if (!highlightToolbar.contains(document.activeElement)) {
+                    highlightToolbar.style.display = 'none';
+                }
+            }
+        }
+
+        function isTextInContent(selection) {
+            if (!selection.rangeCount) return false;
+            const range = selection.getRangeAt(0);
+            const passageContent = document.getElementById('passageContent');
+            const questionsContainer = document.querySelector('.questions-container');
+            return passageContent.contains(range.commonAncestorContainer) || 
+                   questionsContainer.contains(range.commonAncestorContainer);
+        }
+
+        document.addEventListener('mouseup', handleTextSelection);
+
+        document.addEventListener('mousedown', function(e) {
+            if (!highlightToolbar.contains(e.target)) {
+                highlightToolbar.style.display = 'none';
+            }
+        });
+
+        document.querySelectorAll('.highlight-color').forEach(button => {
+            button.addEventListener('click', function() {
+                currentHighlightColor = button.dataset.color;
+                applyHighlight();
+            });
+        });
+
+        function applyHighlight() {
+            if (selectedRange && currentHighlightColor) {
+                const span = document.createElement('span');
+                span.className = `highlight ${currentHighlightColor}`;
+                try {
+                    selectedRange.surroundContents(span);
+                } catch (e) {
+                    console.error('Error applying highlight:', e);
+                }
+                window.getSelection().removeAllRanges();
+                highlightToolbar.style.display = 'none';
+            }
+        }
+
+        document.querySelector('.highlight-toolbar .remove').addEventListener('click', function() {
+            if (selectedRange) {
+                const ancestor = selectedRange.commonAncestorContainer;
+                if (ancestor.nodeType === 3) { // Text node
+                    const parent = ancestor.parentNode;
+                    if (parent.classList.contains('highlight')) {
+                        const text = document.createTextNode(parent.innerHTML);
+                        parent.parentNode.replaceChild(text, parent);
+                    }
+                }
+                window.getSelection().removeAllRanges();
+                highlightToolbar.style.display = 'none';
+            }
+        });
+
+        // Mark questions as attempted when answered
+        document.querySelectorAll('input[type="radio"], select').forEach(input => {
+            input.addEventListener('change', function() {
+                const questionNumber = this.name.replace('q', '');
+                const questionButton = document.querySelector(`.subQuestion[data-ordernumber="${questionNumber}"]`);
+                if (questionButton && this.value) {
+                    questionButton.classList.add('attempted');
+                }
+            });
+        });
+
+        // Text Size Functionality
+        let currentTextSize = 'normal';
+        const textSizes = {
+            small: '0.9rem',
+            normal: '1.05rem',
+            large: '1.2rem',
+            xlarge: '1.35rem'
+        };
+        const textSizeOrder = ['small', 'normal', 'large', 'xlarge'];
+
+        document.getElementById('textSizeToggle').addEventListener('click', function() {
+            const currentIndex = textSizeOrder.indexOf(currentTextSize);
+            const nextIndex = (currentIndex + 1) % textSizeOrder.length;
+            currentTextSize = textSizeOrder[nextIndex];
+            
+            const fontSize = textSizes[currentTextSize];
+            document.getElementById('passageContent').style.fontSize = fontSize;
+            document.querySelectorAll('.question-content, .question-rubric').forEach(el => {
+                el.style.fontSize = fontSize;
+            });
+            
+            // Update title attribute to show current size
+            const sizeNames = { small: 'Small', normal: 'Normal', large: 'Large', xlarge: 'Extra Large' };
+            this.title = `Text size: ${sizeNames[currentTextSize]}`;
+        });
+
+        // Dark Mode Functionality
+        let isDarkMode = false;
+        
+        document.getElementById('contrastToggle').addEventListener('click', function() {
+            isDarkMode = !isDarkMode;
+            
+            if (isDarkMode) {
+                // Apply dark mode styles
+                document.body.style.background = 'radial-gradient(1200px 600px at 10% 0%, #1e293b, transparent), radial-gradient(1200px 600px at 90% 100%, #0f172a, transparent), #111827';
+                document.body.style.color = '#f9fafb';
+                
+                // Header
+                document.querySelector('.header').style.background = '#374151';
+                document.querySelector('.header').style.borderBottomColor = '#4b5563';
+                
+                // Containers
+                document.querySelectorAll('.passage-container, .questions-container').forEach(el => {
+                    el.style.background = '#1f2937';
+                    el.style.color = '#f9fafb';
+                });
+                
+                // Questions and section rubric
+                document.querySelectorAll('.question, .sectionRubric').forEach(el => {
+                    el.style.background = '#374151';
+                    el.style.color = '#f9fafb';
+                    el.style.borderColor = '#4b5563';
+                });
+                
+                // Footer
+                document.querySelector('.footer').style.background = '#374151';
+                document.querySelector('.footer').style.borderTopColor = '#4b5563';
+                
+                // Form elements
+                document.querySelectorAll('select, input').forEach(el => {
+                    el.style.background = '#374151';
+                    el.style.color = '#f9fafb';
+                    el.style.borderColor = '#6b7280';
+                });
+                
+                // Drag items and drop zones
+                document.querySelectorAll('.drag-item').forEach(el => {
+                    el.style.background = '#4b5563';
+                    el.style.color = '#f9fafb';
+                });
+                
+                document.querySelectorAll('.summary-drop-zone').forEach(el => {
+                    el.style.background = '#374151';
+                    el.style.color = '#f9fafb';
+                });
+                
+                // Options bank
+                document.querySelector('.summary-options-bank').style.background = '#374151';
+                
+                this.title = 'Light mode';
+            } else {
+                // Remove dark mode styles (revert to original)
+                document.body.style.background = 'radial-gradient(1200px 600px at 10% 0%, #e0f2fe, transparent), radial-gradient(1200px 600px at 90% 100%, #dbeafe, transparent), #f0f9ff';
+                document.body.style.color = '#1e293b';
+                
+                // Header
+                document.querySelector('.header').style.background = '#ffffff';
+                document.querySelector('.header').style.borderBottomColor = '#d1d5db';
+                
+                // Containers
+                document.querySelectorAll('.passage-container, .questions-container').forEach(el => {
+                    el.style.background = '#f9fafb';
+                    el.style.color = '#1e293b';
+                });
+                
+                // Questions and section rubric
+                document.querySelectorAll('.question, .sectionRubric').forEach(el => {
+                    el.style.background = '#ffffff';
+                    el.style.color = '#1e293b';
+                    el.style.borderColor = '#d1d5db';
+                });
+                
+                // Footer
+                document.querySelector('.footer').style.background = '#ffffff';
+                document.querySelector('.footer').style.borderTopColor = '#d1d5db';
+                
+                // Form elements
+                document.querySelectorAll('select, input').forEach(el => {
+                    el.style.background = '#ffffff';
+                    el.style.color = '#1e293b';
+                    el.style.borderColor = '#d1d5db';
+                });
+                
+                // Drag items and drop zones
+                document.querySelectorAll('.drag-item').forEach(el => {
+                    el.style.background = '#eff6ff';
+                    el.style.color = '#1e293b';
+                });
+                
+                document.querySelectorAll('.summary-drop-zone').forEach(el => {
+                    el.style.background = '#eff6ff';
+                    el.style.color = '#6b7280';
+                });
+                
+                // Options bank
+                document.querySelector('.summary-options-bank').style.background = '#f9fafb';
+                
+                this.title = 'Dark mode';
+            }
+        });
+
+        // Settings modal functionality (for the settings options)
+        document.getElementById('contrastOption').addEventListener('click', function() {
+            document.getElementById('contrastToggle').click();
+        });
+        
+        document.getElementById('textSizeOption').addEventListener('click', function() {
+            document.getElementById('textSizeToggle').click();
+        });
+
+    </script>
+</body>
+</html>
